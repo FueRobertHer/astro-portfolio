@@ -16,14 +16,10 @@ import {
 >
   <main id="main" class="py-8 sm:py-12">
     <section class="max-w-[66ch] animate-fade-up">
-      <h1
-        class="text-[clamp(2.25rem,5vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-stone-950 dark:text-stone-50"
-      >
+      <h1 class="text-[clamp(2.25rem,5vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-stone-950 dark:text-stone-50">
         About
       </h1>
-      <p
-        class="mt-4 text-[1.05rem] leading-[1.65] text-stone-700 sm:text-[1.125rem] dark:text-[#c4beb8]"
-      >
+      <p class="mt-4 text-[1.05rem] leading-[1.65] text-stone-700 sm:text-[1.125rem] dark:text-[#c4beb8]">
         My name is pronounced /fu:/, like &quot;food&quot; without the
         &quot;d&quot;. I&apos;m a full-stack engineer based in San Francisco
         with six years of experience building web products, growth
@@ -51,19 +47,17 @@ import {
           {contactEmail}
         </a>
 
-        {
-          socialLinks.map((link) => (
-            <a
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[0.94rem] font-semibold text-accent underline decoration-[1.5px] underline-offset-4 transition-colors hover:text-[#214a94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:text-accent-dark dark:hover:text-[#f06758] dark:focus-visible:outline-accent-dark"
-            >
-              {link.label}
-              <span class="sr-only"> (opens in a new tab)</span>
-            </a>
-          ))
-        }
+        {socialLinks.map((link) => (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[0.94rem] font-semibold text-accent underline decoration-[1.5px] underline-offset-4 transition-colors hover:text-[#214a94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:text-accent-dark dark:hover:text-[#f06758] dark:focus-visible:outline-accent-dark"
+          >
+            {link.label}
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        ))}
       </nav>
     </section>
 
@@ -76,33 +70,31 @@ import {
           Experience
         </h2>
         <div class="border-t border-stone-300 dark:border-[#2e2925]">
-          {
-            roles.map((role) => (
-              <div class="grid gap-2 border-b border-stone-200 py-6 last:border-b-0 last:pb-0 md:grid-cols-[180px_1fr] md:gap-6 dark:border-[#24201d]">
-                <p class="pt-0.5 font-mono text-[0.82rem] tabular-nums text-stone-600 dark:text-[#938c85]">
-                  {role.dates}
+          {roles.map((role) => (
+            <div class="grid gap-2 border-b border-stone-200 py-6 last:border-b-0 last:pb-0 md:grid-cols-[180px_1fr] md:gap-6 dark:border-[#24201d]">
+              <p class="pt-0.5 font-mono text-[0.82rem] tabular-nums text-stone-600 dark:text-[#938c85]">
+                {role.dates}
+              </p>
+              <div>
+                <h3 class="text-[1.03rem] font-bold text-stone-950 dark:text-stone-50">
+                  {role.title}
+                  <span class="font-medium text-stone-600 dark:text-[#938c85]">
+                    {" "}
+                    &middot; {role.company}
+                  </span>
+                </h3>
+                <ul class="mt-3 max-w-[70ch] list-disc space-y-2 pl-5 text-[0.95rem] leading-relaxed text-stone-700 marker:text-stone-400 dark:text-[#c4beb8] dark:marker:text-stone-600">
+                  {role.highlights.map((highlight) => (
+                    <li>{highlight}</li>
+                  ))}
+                </ul>
+                <p class="mt-3 font-mono text-[0.78rem] tracking-[-0.01em] text-stone-600 dark:text-[#938c85]">
+                  <span class="sr-only">{role.company} technologies: </span>
+                  {role.stack.join(" \u00B7 ")}
                 </p>
-                <div>
-                  <h3 class="text-[1.03rem] font-bold text-stone-950 dark:text-stone-50">
-                    {role.title}
-                    <span class="font-medium text-stone-600 dark:text-[#938c85]">
-                      {" "}
-                      &middot; {role.company}
-                    </span>
-                  </h3>
-                  <ul class="mt-3 max-w-[70ch] list-disc space-y-2 pl-5 text-[0.95rem] leading-relaxed text-stone-700 marker:text-stone-400 dark:text-[#c4beb8] dark:marker:text-stone-600">
-                    {role.highlights.map((highlight) => (
-                      <li>{highlight}</li>
-                    ))}
-                  </ul>
-                  <p class="mt-3 font-mono text-[0.78rem] tracking-[-0.01em] text-stone-600 dark:text-[#938c85]">
-                    <span class="sr-only">{role.company} technologies: </span>
-                    {role.stack.join(" \u00B7 ")}
-                  </p>
-                </div>
               </div>
-            ))
-          }
+            </div>
+          ))}
         </div>
       </section>
 
@@ -114,23 +106,21 @@ import {
           Education
         </h2>
         <div class="border-t border-stone-300 dark:border-[#2e2925]">
-          {
-            education.map((item) => (
-              <div class="grid gap-1 border-b border-stone-200 py-4 last:border-b-0 last:pb-0 md:grid-cols-[180px_1fr] md:gap-6 dark:border-[#24201d]">
-                <p class="pt-0.5 font-mono text-[0.82rem] tabular-nums text-stone-600 dark:text-[#938c85]">
-                  {item.year}
+          {education.map((item) => (
+            <div class="grid gap-1 border-b border-stone-200 py-4 last:border-b-0 last:pb-0 md:grid-cols-[180px_1fr] md:gap-6 dark:border-[#24201d]">
+              <p class="pt-0.5 font-mono text-[0.82rem] tabular-nums text-stone-600 dark:text-[#938c85]">
+                {item.year}
+              </p>
+              <div>
+                <p class="font-semibold text-stone-950 dark:text-stone-50">
+                  {item.degree}
                 </p>
-                <div>
-                  <p class="font-semibold text-stone-950 dark:text-stone-50">
-                    {item.degree}
-                  </p>
-                  <p class="text-[0.94rem] text-stone-600 dark:text-[#938c85]">
-                    {item.school}
-                  </p>
-                </div>
+                <p class="text-[0.94rem] text-stone-600 dark:text-[#938c85]">
+                  {item.school}
+                </p>
               </div>
-            ))
-          }
+            </div>
+          ))}
         </div>
       </section>
 
@@ -141,9 +131,7 @@ import {
         >
           Outside Code
         </h2>
-        <div
-          class="max-w-[66ch] space-y-3 text-[0.97rem] leading-relaxed text-stone-700 dark:text-[#c4beb8]"
-        >
+        <div class="max-w-[66ch] space-y-3 text-[0.97rem] leading-relaxed text-stone-700 dark:text-[#c4beb8]">
           <p>
             When I&apos;m not coding, you&apos;ll probably still find me at the
             computer playing video games, reading the latest web novel I&apos;m
