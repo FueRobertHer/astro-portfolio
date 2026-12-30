@@ -1,5 +1,4 @@
 ---
-import CopyEmail from "../components/CopyEmail.astro";
 import Link from "../components/Link.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
@@ -45,7 +44,12 @@ import {
           Resume (PDF)<span class="sr-only"> (opens in a new tab)</span>
         </a>
 
-        <CopyEmail email={contactEmail} />
+        <a
+          href={`mailto:${contactEmail}`}
+          class="text-[0.94rem] font-semibold text-accent underline decoration-[1.5px] underline-offset-4 transition-colors hover:text-[#214a94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:text-accent-dark dark:hover:text-[#f06758] dark:focus-visible:outline-accent-dark"
+        >
+          {contactEmail}
+        </a>
 
         {
           socialLinks.map((link) => (
