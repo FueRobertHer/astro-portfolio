@@ -93,14 +93,12 @@ const personSchema = {
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:image" content={imageURL} />
-    {
-      imageSize && (
-        <>
-          <meta property="og:image:width" content={String(imageSize.width)} />
-          <meta property="og:image:height" content={String(imageSize.height)} />
-        </>
-      )
-    }
+    {imageSize && (
+      <>
+        <meta property="og:image:width" content={String(imageSize.width)} />
+        <meta property="og:image:height" content={String(imageSize.height)} />
+      </>
+    )}
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -112,7 +110,6 @@ const personSchema = {
       type="application/ld+json"
       set:html={JSON.stringify(personSchema)}
     />
-
     <!-- inline to prevent FOUC -->
     <script is:inline>
       (function () {
@@ -161,18 +158,14 @@ const personSchema = {
       }
     </script>
   </head>
-  <body
-    class="flex min-h-screen min-w-full flex-col items-center bg-stone-50 p-0 text-stone-700 sm:bg-stone-200 sm:p-6 sm:pb-3 dark:bg-[#12100e] dark:text-[#c4beb8] dark:sm:bg-[#080706]"
-  >
+  <body class="flex min-h-screen min-w-full flex-col items-center bg-stone-50 p-0 text-stone-700 sm:bg-stone-200 sm:p-6 sm:pb-3 dark:bg-[#12100e] dark:text-[#c4beb8] dark:sm:bg-[#080706]">
     <a
       href="#main"
       class="sr-only rounded-md bg-accent px-4 py-2 text-sm font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 dark:bg-accent-dark-strong"
     >
       Skip to content
     </a>
-    <div
-      class="relative flex w-full max-w-full grow flex-col items-center bg-stone-50 sm:max-w-screen-2xl sm:rounded-md sm:border sm:border-stone-300 sm:shadow-[0_0_2rem_rgba(28,28,28,0.08)] dark:bg-[#12100e] dark:sm:border-[#2e2925] dark:sm:shadow-[0_0_2rem_rgba(0,0,0,0.35)]"
-    >
+    <div class="relative flex w-full max-w-full grow flex-col items-center bg-stone-50 sm:max-w-screen-2xl sm:rounded-md sm:border sm:border-stone-300 sm:shadow-[0_0_2rem_rgba(28,28,28,0.08)] dark:bg-[#12100e] dark:sm:border-[#2e2925] dark:sm:shadow-[0_0_2rem_rgba(0,0,0,0.35)]">
       <Header />
 
       <div class="w-full max-w-[1080px] px-5 sm:px-10">
@@ -180,14 +173,20 @@ const personSchema = {
       </div>
     </div>
     <footer class="m-3">
-      <p
-        class="text-center text-xs text-stone-600 sm:text-sm dark:text-stone-400"
-      >
+      <p class="text-center text-xs text-stone-600 sm:text-sm dark:text-stone-400">
         Designed and built by Fue Her. Made with{" "}
-        <Link href="https://astro.build/" target="_blank">Astro</Link> and{" "}
-        <Link href="https://tailwindcss.com/" target="_blank">Tailwind CSS</Link
-        >, deployed on{" "}
-        <Link href="https://vercel.com" target="_blank">Vercel</Link>.
+        <Link href="https://astro.build/" target="_blank">
+          Astro
+        </Link>{" "}
+        and{" "}
+        <Link href="https://tailwindcss.com/" target="_blank">
+          Tailwind CSS
+        </Link>
+        , deployed on{" "}
+        <Link href="https://vercel.com" target="_blank">
+          Vercel
+        </Link>
+        .
       </p>
     </footer>
 

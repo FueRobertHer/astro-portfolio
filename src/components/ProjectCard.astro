@@ -41,83 +41,75 @@ const [deskLight, deskDark, mobLight, mobDark] = images
   : [undefined, undefined, undefined, undefined];
 ---
 
-<article
-  class="flex h-full flex-col overflow-hidden rounded-lg border border-stone-300 bg-stone-100/80 shadow-[0_1px_2px_rgba(12,10,9,0.04)] transition-colors duration-200 hover:border-accent dark:border-[#2e2925] dark:bg-[#1a1715] dark:shadow-[0_1px_3px_rgba(0,0,0,0.35)] dark:hover:border-accent-dark"
->
-  {
-    images && deskLight && deskDark && mobLight && mobDark && (
-      <div class="w-full overflow-hidden border-b border-stone-300 bg-stone-50 dark:border-[#2e2925] dark:bg-[#12100e]">
-        <picture class="shot-picture" data-shot="light">
-          <source
-            media="(max-width: 767px)"
-            srcset={mobLight.srcSet.attribute}
-            sizes="100vw"
-            width={mobLight.attributes.width}
-            height={mobLight.attributes.height}
-          />
-          <img
-            src={deskLight.src}
-            srcset={deskLight.srcSet.attribute}
-            sizes={imgSizes}
-            alt={images.alt}
-            width={deskLight.attributes.width}
-            height={deskLight.attributes.height}
-            loading={isWide ? "eager" : "lazy"}
-            decoding="async"
-            class={`block w-full object-cover object-top ${images.mobileAspect} ${images.desktopAspect}`}
-          />
-        </picture>
+<article class="flex h-full flex-col overflow-hidden rounded-lg border border-stone-300 bg-stone-100/80 shadow-[0_1px_2px_rgba(12,10,9,0.04)] transition-colors duration-200 hover:border-accent dark:border-[#2e2925] dark:bg-[#1a1715] dark:shadow-[0_1px_3px_rgba(0,0,0,0.35)] dark:hover:border-accent-dark">
+  {images && deskLight && deskDark && mobLight && mobDark && (
+    <div class="w-full overflow-hidden border-b border-stone-300 bg-stone-50 dark:border-[#2e2925] dark:bg-[#12100e]">
+      <picture class="shot-picture" data-shot="light">
+        <source
+          media="(max-width: 767px)"
+          srcset={mobLight.srcSet.attribute}
+          sizes="100vw"
+          width={mobLight.attributes.width}
+          height={mobLight.attributes.height}
+        />
+        <img
+          src={deskLight.src}
+          srcset={deskLight.srcSet.attribute}
+          sizes={imgSizes}
+          alt={images.alt}
+          width={deskLight.attributes.width}
+          height={deskLight.attributes.height}
+          loading={isWide ? "eager" : "lazy"}
+          decoding="async"
+          class={`block w-full object-cover object-top ${images.mobileAspect} ${images.desktopAspect}`}
+        />
+      </picture>
 
-        <picture class="shot-picture" data-shot="dark">
-          <source
-            media="(max-width: 767px)"
-            srcset={mobDark.srcSet.attribute}
-            sizes="100vw"
-            width={mobDark.attributes.width}
-            height={mobDark.attributes.height}
-          />
-          <img
-            src={deskDark.src}
-            srcset={deskDark.srcSet.attribute}
-            sizes={imgSizes}
-            alt={images.alt}
-            width={deskDark.attributes.width}
-            height={deskDark.attributes.height}
-            loading={isWide ? "eager" : "lazy"}
-            decoding="async"
-            class={`block w-full object-cover object-top ${images.mobileAspect} ${images.desktopAspect}`}
-          />
-        </picture>
-      </div>
-    )
-  }
+      <picture class="shot-picture" data-shot="dark">
+        <source
+          media="(max-width: 767px)"
+          srcset={mobDark.srcSet.attribute}
+          sizes="100vw"
+          width={mobDark.attributes.width}
+          height={mobDark.attributes.height}
+        />
+        <img
+          src={deskDark.src}
+          srcset={deskDark.srcSet.attribute}
+          sizes={imgSizes}
+          alt={images.alt}
+          width={deskDark.attributes.width}
+          height={deskDark.attributes.height}
+          loading={isWide ? "eager" : "lazy"}
+          decoding="async"
+          class={`block w-full object-cover object-top ${images.mobileAspect} ${images.desktopAspect}`}
+        />
+      </picture>
+    </div>
+  )}
 
   <div class="flex flex-1 flex-col p-5 sm:px-6 sm:py-5">
     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h3
-        class="text-[1.2rem] font-bold tracking-[-0.015em] text-stone-950 dark:text-stone-50"
-      >
+      <h3 class="text-[1.2rem] font-bold tracking-[-0.015em] text-stone-950 dark:text-stone-50">
         {project.title}
       </h3>
 
       <div class="flex flex-none flex-wrap gap-x-4 gap-y-1">
-        {
-          project.links.map((link) => (
-            <a
-              href={link.href}
-              target={link.href.startsWith("http") ? "_blank" : undefined}
-              rel={
-                link.href.startsWith("http") ? "noopener noreferrer" : undefined
-              }
-              class="text-sm font-semibold text-accent underline decoration-[1.5px] underline-offset-4 transition-colors hover:text-[#214a94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:text-accent-dark dark:hover:text-[#f06758] dark:focus-visible:outline-accent-dark"
-            >
-              {link.label}
-              {link.href.startsWith("http") && (
-                <span class="sr-only"> (opens in a new tab)</span>
-              )}
-            </a>
-          ))
-        }
+        {project.links.map((link) => (
+          <a
+            href={link.href}
+            target={link.href.startsWith("http") ? "_blank" : undefined}
+            rel={
+              link.href.startsWith("http") ? "noopener noreferrer" : undefined
+            }
+            class="text-sm font-semibold text-accent underline decoration-[1.5px] underline-offset-4 transition-colors hover:text-[#214a94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:text-accent-dark dark:hover:text-[#f06758] dark:focus-visible:outline-accent-dark"
+          >
+            {link.label}
+            {link.href.startsWith("http") && (
+              <span class="sr-only"> (opens in a new tab)</span>
+            )}
+          </a>
+        ))}
       </div>
     </div>
 
@@ -127,9 +119,7 @@ const [deskLight, deskDark, mobLight, mobDark] = images
       {project.summary}
     </p>
 
-    <p
-      class="mt-auto pt-4 font-mono text-[0.78rem] tracking-[-0.01em] text-stone-600 dark:text-[#938c85]"
-    >
+    <p class="mt-auto pt-4 font-mono text-[0.78rem] tracking-[-0.01em] text-stone-600 dark:text-[#938c85]">
       <span class="sr-only">{project.title} tech stack: </span>
       {project.stack.join(" \u00B7 ")}
     </p>

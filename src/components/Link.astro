@@ -5,6 +5,9 @@ const isExternal = href.startsWith("http");
 const rel =
   props.rel ??
   (props.target === "_blank" || isExternal ? "noopener noreferrer" : undefined);
+// Trim multiline formatting whitespace from Astro component slots so inline
+// underlined links never render trailing underlined spaces before punctuation.
+const content = (await Astro.slots.render("default")).trim();
 ---
 
 <a
@@ -13,9 +16,8 @@ const rel =
   target={props.target}
   rel={rel}
 >
-  <slot />{
-    props.target === "_blank" && (
-      <span class="sr-only"> (opens in a new tab)</span>
-    )
-  }
+  <Fragment set:html={content} />
+  {props.target === "_blank" && (
+    <span class="sr-only"> (opens in a new tab)</span>
+  )}
 </a>

@@ -21,14 +21,10 @@ const compactProjects = projects.filter(
 >
   <main id="main">
     <section class="animate-fade-up py-8 sm:py-12">
-      <h1
-        class="text-[clamp(2.25rem,5vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-stone-950 dark:text-stone-50"
-      >
+      <h1 class="text-[clamp(2.25rem,5vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-stone-950 dark:text-stone-50">
         Hi, I&apos;m Fue.
       </h1>
-      <p
-        class="mt-4 max-w-[62ch] text-[1.05rem] leading-[1.62] text-stone-700 sm:text-[1.125rem] dark:text-[#c4beb8]"
-      >
+      <p class="mt-4 max-w-[62ch] text-[1.05rem] leading-[1.62] text-stone-700 sm:text-[1.125rem] dark:text-[#c4beb8]">
         Full-stack engineer in San Francisco (most recently at Atlassian,
         previously Remesh) focused on web products, experimentation, and
         accessibility. I like building useful software end to end and having fun
@@ -47,27 +43,24 @@ const compactProjects = projects.filter(
             {contactEmail}
           </a>
 
-          {
-            socialLinks.map((link) => (
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-[0.94rem] font-semibold text-accent underline decoration-[1.5px] underline-offset-4 transition-colors hover:text-[#214a94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:text-accent-dark dark:hover:text-[#f06758] dark:focus-visible:outline-accent-dark"
-              >
-                {link.label}
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            ))
-          }
+          {socialLinks.map((link) => (
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[0.94rem] font-semibold text-accent underline decoration-[1.5px] underline-offset-4 transition-colors hover:text-[#214a94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:text-accent-dark dark:hover:text-[#f06758] dark:focus-visible:outline-accent-dark"
+            >
+              {link.label}
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          ))}
         </nav>
 
-        <span
-          class="inline-flex w-full items-center gap-2 text-[0.86rem] font-medium text-stone-600 lg:w-auto lg:border-l lg:border-stone-300 lg:pl-5 dark:text-[#938c85] dark:lg:border-[#2e2925]"
-        >
+        <span class="inline-flex w-full items-center gap-2 text-[0.86rem] font-medium text-stone-600 lg:w-auto lg:border-l lg:border-stone-300 lg:pl-5 dark:text-[#938c85] dark:lg:border-[#2e2925]">
           <span
             class="size-2 flex-none rounded-full bg-emerald-500"
-            aria-hidden="true"></span>
+            aria-hidden="true"
+          ></span>
           Open to opportunities &middot; SF / Remote
         </span>
       </div>
@@ -86,13 +79,19 @@ const compactProjects = projects.filter(
       </h2>
 
       <div class="space-y-5">
-        {wideProjects.map((project) => <ProjectCard project={project} />)}
+        {wideProjects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
 
         <div class="grid gap-5 md:grid-cols-2">
-          {halfProjects.map((project) => <ProjectCard project={project} />)}
+          {halfProjects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
         </div>
 
-        {compactProjects.map((project) => <ProjectCard project={project} />)}
+        {compactProjects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
       </div>
     </section>
 
@@ -113,33 +112,31 @@ const compactProjects = projects.filter(
       </div>
 
       <div class="border-t border-stone-300 dark:border-[#2e2925]">
-        {
-          experienceOverview.map((item) => (
-            <div class="grid gap-1.5 border-b border-stone-200 py-5 last:border-b-0 last:pb-0 md:grid-cols-[180px_1fr] md:gap-6 dark:border-[#24201d]">
-              <p class="pt-0.5 font-mono text-[0.82rem] tabular-nums text-stone-600 dark:text-[#938c85]">
-                {item.dates}
+        {experienceOverview.map((item) => (
+          <div class="grid gap-1.5 border-b border-stone-200 py-5 last:border-b-0 last:pb-0 md:grid-cols-[180px_1fr] md:gap-6 dark:border-[#24201d]">
+            <p class="pt-0.5 font-mono text-[0.82rem] tabular-nums text-stone-600 dark:text-[#938c85]">
+              {item.dates}
+            </p>
+            <div>
+              <h3 class="text-[1.03rem] font-bold text-stone-950 dark:text-stone-50">
+                {item.role}
+                {item.team && (
+                  <span class="font-medium text-stone-600 dark:text-[#938c85]">
+                    {" "}
+                    ({item.team})
+                  </span>
+                )}
+              </h3>
+              <p class="mt-1.5 max-w-[70ch] text-[0.96rem] leading-relaxed text-stone-700 dark:text-[#c4beb8]">
+                {item.summary}
               </p>
-              <div>
-                <h3 class="text-[1.03rem] font-bold text-stone-950 dark:text-stone-50">
-                  {item.role}
-                  {item.team && (
-                    <span class="font-medium text-stone-600 dark:text-[#938c85]">
-                      {" "}
-                      ({item.team})
-                    </span>
-                  )}
-                </h3>
-                <p class="mt-1.5 max-w-[70ch] text-[0.96rem] leading-relaxed text-stone-700 dark:text-[#c4beb8]">
-                  {item.summary}
-                </p>
-                <p class="mt-2.5 font-mono text-[0.78rem] tracking-[-0.01em] text-stone-600 dark:text-[#938c85]">
-                  <span class="sr-only">{item.role} technologies: </span>
-                  {item.stack.join(" \u00B7 ")}
-                </p>
-              </div>
+              <p class="mt-2.5 font-mono text-[0.78rem] tracking-[-0.01em] text-stone-600 dark:text-[#938c85]">
+                <span class="sr-only">{item.role} technologies: </span>
+                {item.stack.join(" \u00B7 ")}
+              </p>
             </div>
-          ))
-        }
+          </div>
+        ))}
       </div>
     </section>
   </main>

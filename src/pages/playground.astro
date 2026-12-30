@@ -22,9 +22,7 @@ const games: Game[] = [];
       <p class="text-sm font-bold uppercase text-accent dark:text-accent-dark">
         You found the secret page
       </p>
-      <h1
-        class="mt-3 text-4xl font-black text-stone-950 sm:text-5xl dark:text-stone-50"
-      >
+      <h1 class="mt-3 text-4xl font-black text-stone-950 sm:text-5xl dark:text-stone-50">
         Playground
       </h1>
       <p class="mt-5 text-lg leading-8 text-stone-600 dark:text-stone-300">
@@ -40,47 +38,49 @@ const games: Game[] = [];
         class="tg-area h-72 w-full overflow-hidden rounded-md border border-dashed border-stone-300 bg-gradient-to-b from-emerald-50 to-stone-100 sm:h-80 dark:border-stone-700 dark:from-stone-900 dark:to-stone-950"
         aria-label="Interactive area"
       >
-        <span id="tg-broccoli-plant" class="tg-plant" aria-hidden="true"
-          >🥦</span
-        >
+        <span id="tg-broccoli-plant" class="tg-plant" aria-hidden="true">
+          🥦
+        </span>
       </div>
 
-      {
-        games.length > 0 && (
-          <ul class="mt-5 grid gap-5 lg:grid-cols-2">
-            {games.map((game) => (
-              <li class="flex h-full flex-col rounded-md border border-stone-300 bg-stone-100/70 p-5 transition duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-lg dark:border-stone-800 dark:bg-stone-900/70 dark:hover:border-accent-dark">
-                <div class="flex items-center justify-between gap-3">
-                  <h2 class="text-xl font-black text-stone-900 dark:text-stone-100">
-                    {game.title}
-                  </h2>
-                  <span class="rounded-md bg-accent/10 px-2 py-1 text-xs font-bold text-accent dark:bg-accent-dark/15 dark:text-accent-dark">
-                    {game.status}
-                  </span>
-                </div>
-                <p class="mt-3 leading-7 text-stone-600 dark:text-stone-300">
-                  {game.blurb}
-                </p>
-                {game.href && (
-                  <a
-                    href={game.href}
-                    class="mt-4 text-sm font-bold text-accent underline-offset-4 hover:underline dark:text-accent-dark"
-                  >
-                    Play
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-        )
-      }
+      {games.length > 0 && (
+        <ul class="mt-5 grid gap-5 lg:grid-cols-2">
+          {games.map((game) => (
+            <li class="flex h-full flex-col rounded-md border border-stone-300 bg-stone-100/70 p-5 transition duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-lg dark:border-stone-800 dark:bg-stone-900/70 dark:hover:border-accent-dark">
+              <div class="flex items-center justify-between gap-3">
+                <h2 class="text-xl font-black text-stone-900 dark:text-stone-100">
+                  {game.title}
+                </h2>
+                <span class="rounded-md bg-accent/10 px-2 py-1 text-xs font-bold text-accent dark:bg-accent-dark/15 dark:text-accent-dark">
+                  {game.status}
+                </span>
+              </div>
+              <p class="mt-3 leading-7 text-stone-600 dark:text-stone-300">
+                {game.blurb}
+              </p>
+              {game.href && (
+                <a
+                  href={game.href}
+                  class="mt-4 text-sm font-bold text-accent underline-offset-4 hover:underline dark:text-accent-dark"
+                >
+                  Play
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
 
     <p class="mt-10 text-sm text-stone-500 dark:text-stone-400">
-      You&apos;ve spent <span
+      You&apos;ve spent{" "}
+      <span
         id="seconds-on-site"
-        class="font-bold text-accent tabular-nums dark:text-accent-dark">…</span
-      > seconds on this site so far.
+        class="font-bold text-accent tabular-nums dark:text-accent-dark"
+      >
+        …
+      </span>{" "}
+      seconds on this site so far.
     </p>
   </main>
 
