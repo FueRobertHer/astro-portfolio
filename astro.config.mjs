@@ -4,16 +4,22 @@ import vercel from "@astrojs/vercel";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
-// Security headers for every response. The Vercel adapter generates the
-// deployment's routing in .vercel/output/config.json, so they're added there.
-// The adapter's hooks run before other integrations', so the file exists by
-// the time this one runs.
-const securityHeaders = {
-  name: "security-headers",
+// Security headers and trailing-slash-safe redirect handling for Vercel.
+// The Vercel adapter generates routing in .vercel/output/config.json before
+// other integrations' hooks run, so the file exists by the time this runs.
+const vercelRoutes = {
+  name: "vercel-routes",
   hooks: {
     "astro:build:done": async () => {
       const file = new URL("./.vercel/output/config.json", import.meta.url);
       const config = JSON.parse(await readFile(file, "utf-8"));
+      // Astro emits ^/projects$ for the /projects redirect, which misses old
+      // /projects/ links with a trailing slash. Match both.
+      for (const route of config.routes) {
+        if (route.src === "^/projects$") {
+          route.src = "^/projects/?$";
+        }
+      }
       config.routes.unshift({
         src: "^/.*$",
         headers: {
@@ -34,10 +40,13 @@ const securityHeaders = {
 // https://astro.build/config
 export default defineConfig({
   site: "https://fueher.com",
+  redirects: {
+    "/projects": "/#projects",
+  },
   integrations: [
     // The playground is a hidden page, so it stays out of the sitemap.
     sitemap({ filter: (page) => !page.includes("/playground") }),
-    securityHeaders,
+    vercelRoutes,
   ],
   // Fetch a page once its link scrolls into view, so navigation between the
   // few pages here feels instant. Hover-based prefetch never fires on phones.

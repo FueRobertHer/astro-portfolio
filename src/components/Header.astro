@@ -3,61 +3,53 @@ import Logo from "./Logo.astro";
 import NavLink from "./NavLink.astro";
 import Menu from "./Menu.astro";
 import ThemeToggleButton from "./ThemeToggleButton.astro";
-
-interface Link {
-  text: string;
-  href: string;
-}
-
-const links: Link[] = [
-  {
-    text: "Home",
-    href: "/",
-  },
-  {
-    text: "Projects",
-    href: "/projects/",
-  },
-  {
-    text: "About",
-    href: "/about/",
-  },
-];
+import { resumeHref } from "../data/experience";
 ---
 
-<header class="flex w-full items-center justify-between px-5 py-3 sm:px-8">
-  <a class="size-8" href="/" aria-label="Fue Her home">
+<header
+  class="flex w-full max-w-[1080px] items-center justify-between px-5 py-4 sm:px-10 sm:py-5"
+>
+  <a
+    class="inline-flex size-8 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:focus-visible:outline-accent-dark"
+    href="/"
+    aria-label="Fue Her home"
+  >
     <Logo />
   </a>
-  <div class="hidden items-center sm:flex">
+
+  <div class="hidden items-center gap-7 sm:flex">
     <nav aria-label="Main">
-      <ul class="flex items-center">
-        {
-          links.map((link) => (
-            <li class="mx-4">
-              <NavLink href={link.href}>{link.text}</NavLink>
-            </li>
-          ))
-        }
+      <ul class="flex items-center gap-7">
+        <li>
+          <NavLink href="/about/">About</NavLink>
+        </li>
+        <li>
+          <NavLink href={resumeHref} external>
+            Resume<span class="sr-only"> (PDF)</span>
+          </NavLink>
+        </li>
       </ul>
     </nav>
-    <span class="mx-4">
-      <ThemeToggleButton />
-    </span>
+    <ThemeToggleButton />
   </div>
+
   <div class="sm:hidden">
     <Menu>
-      <div class="flex flex-col items-center gap-4 text-lg">
+      <div class="flex flex-col items-center gap-5 text-lg">
         <ThemeToggleButton />
         <nav aria-label="Main">
           <ul class="flex flex-col items-center gap-4">
-            {
-              links.map((link) => (
-                <li>
-                  <NavLink href={link.href}>{link.text}</NavLink>
-                </li>
-              ))
-            }
+            <li>
+              <NavLink href="/">Home</NavLink>
+            </li>
+            <li>
+              <NavLink href="/about/">About</NavLink>
+            </li>
+            <li>
+              <NavLink href={resumeHref} external>
+                Resume<span class="sr-only"> (PDF)</span>
+              </NavLink>
+            </li>
           </ul>
         </nav>
       </div>

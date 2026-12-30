@@ -1,95 +1,155 @@
 ---
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import type { Project } from "../data/projects";
 
 export interface Props {
   project: Project;
-  compact?: boolean;
-  // Cards sit under a section heading on the home page and directly under the
-  // page heading on /projects, so the title tag has to shift with them.
-  headingLevel?: 2 | 3;
 }
 
-const { project, compact = false, headingLevel = 2 } = Astro.props;
-const Heading = ({ 2: "h2", 3: "h3" } as const)[headingLevel];
+const { project } = Astro.props;
+const isWide = project.layout === "wide";
+const imgSizes = isWide
+  ? "(min-width: 1080px) 1000px, 100vw"
+  : "(min-width: 768px) 500px, 100vw";
+const desktopWidths = isWide ? [640, 1000, 1400] : [480, 760, 1080];
+
+const images = project.images;
+
+const [deskLight, deskDark, mobLight, mobDark] = images
+  ? await Promise.all([
+      getImage({
+        src: images.desktopLight,
+        widths: desktopWidths,
+        format: "webp",
+      }),
+      getImage({
+        src: images.desktopDark,
+        widths: desktopWidths,
+        format: "webp",
+      }),
+      getImage({
+        src: images.mobileLight,
+        widths: [390, 640],
+        format: "webp",
+      }),
+      getImage({
+        src: images.mobileDark,
+        widths: [390, 640],
+        format: "webp",
+      }),
+    ])
+  : [undefined, undefined, undefined, undefined];
 ---
 
 <article
-  class="group flex h-full flex-col rounded-md border border-stone-300 bg-stone-100/70 p-5 transition duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-lg dark:border-stone-800 dark:bg-stone-900/70 dark:hover:border-accent-dark"
+  class="flex h-full flex-col overflow-hidden rounded-lg border border-stone-300 bg-stone-100/80 shadow-[0_1px_2px_rgba(12,10,9,0.04)] transition-colors duration-200 hover:border-accent dark:border-[#2e2925] dark:bg-[#1a1715] dark:shadow-[0_1px_3px_rgba(0,0,0,0.35)] dark:hover:border-accent-dark"
 >
   {
-    project.image && (
-      <Image
-        src={project.image.src}
-        alt={project.image.alt}
-        widths={[480, 800, 1200]}
-        sizes="(min-width: 1024px) 560px, 100vw"
-        class="-mx-5 -mt-5 mb-5 aspect-[16/10] w-[calc(100%+2.5rem)] max-w-none rounded-t-md border-b border-stone-300 object-cover object-top dark:border-stone-800"
-      />
-    )
-  }
-  <p class="text-xs font-bold uppercase text-accent dark:text-accent-dark">
-    {project.eyebrow}
-  </p>
-
-  <Heading
-    class={`${compact ? "mt-3 text-xl" : "mt-4 text-2xl"} font-black text-stone-900 dark:text-stone-100`}
-  >
-    {project.title}
-  </Heading>
-  <p class="mt-3 leading-7 text-stone-600 dark:text-stone-300">
-    {project.summary}
-  </p>
-
-  {
-    !compact && (
-      <p class="mt-4 text-sm font-medium text-stone-700 dark:text-stone-200">
-        {project.role}
-      </p>
-    )
-  }
-
-  <ul
-    class={`${compact ? "mt-4" : "mt-5"} space-y-2 text-sm text-stone-600 dark:text-stone-300`}
-  >
-    {
-      project.highlights.slice(0, compact ? 2 : 3).map((highlight) => (
-        <li class="flex gap-2">
-          <span
-            class="mt-2 size-1.5 flex-none rounded-full bg-accent dark:bg-accent-dark"
-            aria-hidden="true"
+    images && deskLight && deskDark && mobLight && mobDark && (
+      <div class="w-full overflow-hidden border-b border-stone-300 bg-stone-50 dark:border-[#2e2925] dark:bg-[#12100e]">
+        <picture class="shot-picture" data-shot="light">
+          <source
+            media="(max-width: 767px)"
+            srcset={mobLight.srcSet.attribute}
+            sizes="100vw"
+            width={mobLight.attributes.width}
+            height={mobLight.attributes.height}
           />
-          <span>{highlight}</span>
-        </li>
-      ))
-    }
-  </ul>
+          <img
+            src={deskLight.src}
+            srcset={deskLight.srcSet.attribute}
+            sizes={imgSizes}
+            alt={images.alt}
+            width={deskLight.attributes.width}
+            height={deskLight.attributes.height}
+            loading={isWide ? "eager" : "lazy"}
+            decoding="async"
+            class={`block w-full object-cover object-top ${images.mobileAspect} ${images.desktopAspect}`}
+          />
+        </picture>
 
-  <ul class="mt-5 flex flex-wrap gap-2" aria-label={`${project.title} stack`}>
-    {
-      project.stack.map((item) => (
-        <li class="rounded-md border border-stone-300/80 bg-stone-200/60 px-2.5 py-1 text-xs font-bold text-stone-800 dark:border-stone-700/80 dark:bg-stone-800/60 dark:text-stone-200">
-          {item}
-        </li>
-      ))
-    }
-  </ul>
+        <picture class="shot-picture" data-shot="dark">
+          <source
+            media="(max-width: 767px)"
+            srcset={mobDark.srcSet.attribute}
+            sizes="100vw"
+            width={mobDark.attributes.width}
+            height={mobDark.attributes.height}
+          />
+          <img
+            src={deskDark.src}
+            srcset={deskDark.srcSet.attribute}
+            sizes={imgSizes}
+            alt={images.alt}
+            width={deskDark.attributes.width}
+            height={deskDark.attributes.height}
+            loading={isWide ? "eager" : "lazy"}
+            decoding="async"
+            class={`block w-full object-cover object-top ${images.mobileAspect} ${images.desktopAspect}`}
+          />
+        </picture>
+      </div>
+    )
+  }
 
-  <div class="mt-auto flex flex-wrap gap-3 pt-6">
-    {
-      project.links.map((link) => (
-        <a
-          href={link.href}
-          target={link.href.startsWith("http") ? "_blank" : undefined}
-          rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-          class="text-sm font-bold text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:text-accent-dark dark:focus-visible:outline-accent-dark"
-        >
-          {link.label}
-          {link.href.startsWith("http") && (
-            <span class="sr-only"> (opens in a new tab)</span>
-          )}
-        </a>
-      ))
-    }
+  <div class="flex flex-1 flex-col p-5 sm:px-6 sm:py-5">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <h3
+        class="text-[1.2rem] font-bold tracking-[-0.015em] text-stone-950 dark:text-stone-50"
+      >
+        {project.title}
+      </h3>
+
+      <div class="flex flex-none flex-wrap gap-x-4 gap-y-1">
+        {
+          project.links.map((link) => (
+            <a
+              href={link.href}
+              target={link.href.startsWith("http") ? "_blank" : undefined}
+              rel={
+                link.href.startsWith("http") ? "noopener noreferrer" : undefined
+              }
+              class="text-sm font-semibold text-accent underline decoration-[1.5px] underline-offset-4 transition-colors hover:text-[#214a94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:text-accent-dark dark:hover:text-[#f06758] dark:focus-visible:outline-accent-dark"
+            >
+              {link.label}
+              {link.href.startsWith("http") && (
+                <span class="sr-only"> (opens in a new tab)</span>
+              )}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <p
+      class={`mt-2 text-[0.96rem] leading-relaxed text-stone-700 dark:text-[#c4beb8] ${isWide ? "max-w-[74ch]" : ""}`}
+    >
+      {project.summary}
+    </p>
+
+    <p
+      class="mt-auto pt-4 font-mono text-[0.78rem] tracking-[-0.01em] text-stone-600 dark:text-[#938c85]"
+    >
+      <span class="sr-only">{project.title} tech stack: </span>
+      {project.stack.join(" \u00B7 ")}
+    </p>
   </div>
 </article>
+
+<style>
+  .shot-picture[data-shot="light"] {
+    display: block;
+  }
+
+  .shot-picture[data-shot="dark"] {
+    display: none;
+  }
+
+  :global(.dark) .shot-picture[data-shot="light"] {
+    display: none;
+  }
+
+  :global(.dark) .shot-picture[data-shot="dark"] {
+    display: block;
+  }
+</style>

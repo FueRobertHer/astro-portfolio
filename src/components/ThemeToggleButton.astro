@@ -1,18 +1,18 @@
 <div
-  class="flex w-fit justify-between rounded-full border-2 border-current hover:border-accent dark:hover:border-accent-dark"
+  class="flex w-fit justify-between rounded-full border border-stone-300 bg-stone-100/80 transition-colors hover:border-accent dark:border-[#2e2925] dark:bg-[#1a1715] dark:hover:border-accent-dark"
 >
   <!-- aria-pressed starts false and is corrected by the script below; the
        icons are styled by the dark class, so they're right from first paint. -->
   <button
     type="button"
     data-theme-toggle
-    class="group flex w-fit justify-between *:transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:focus-visible:outline-accent-dark"
-    title="Dark theme"
-    aria-label="Dark theme"
+    class="group flex w-fit justify-between p-0.5 *:transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:focus-visible:outline-accent-dark"
+    title="Toggle dark theme"
+    aria-label="Toggle dark theme"
     aria-pressed="false"
   >
     <svg
-      class="m-1 size-5 text-accent-dark dark:text-current dark:group-hover:rotate-[24deg]"
+      class="m-1 size-[18px] text-accent dark:text-stone-500 dark:group-hover:rotate-[24deg]"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -27,7 +27,7 @@
       ></path>
     </svg>
     <svg
-      class="m-1 size-5 text-current group-hover:rotate-[24deg] dark:text-accent dark:group-hover:rotate-0"
+      class="m-1 size-[18px] text-stone-500 group-hover:rotate-[24deg] dark:text-accent-dark dark:group-hover:rotate-0"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

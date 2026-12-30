@@ -1,105 +1,139 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import CurrentlyPanel from "../components/CurrentlyPanel.astro";
-import SocialLinks from "../components/SocialLinks.astro";
-import ButtonLink from "../components/ButtonLink.astro";
+import CopyEmail from "../components/CopyEmail.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { featuredProjects } from "../data/projects";
-import { resumeHref } from "../data/experience";
+import { projects } from "../data/projects";
+import {
+  contactEmail,
+  experienceOverview,
+  socialLinks,
+} from "../data/experience";
+
+const wideProjects = projects.filter((project) => project.layout === "wide");
+const halfProjects = projects.filter((project) => project.layout === "half");
+const compactProjects = projects.filter(
+  (project) => project.layout === "compact",
+);
 ---
 
 <BaseLayout
-  title="Fue Her | Full Stack Engineer"
-  description="Fue Her is a full-stack engineer building reliable, accessible web products with Astro, React, TypeScript, and practical product judgment."
+  title="Fue Her | Full-Stack Engineer"
+  description="Full-stack engineer in San Francisco focused on web products, experimentation, and accessibility. Projects include Nya, Cast Guidance, TabbyNotes, and The Her Family."
 >
   <main id="main">
-    <section
-      class="grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.08fr_0.92fr] lg:py-20"
-    >
-      <div class="max-w-3xl animate-fade-up">
-        <p
-          class="text-xs font-bold uppercase text-accent sm:text-sm dark:text-accent-dark"
-        >
-          Fue Her &middot; Full Stack Engineer
-        </p>
-        <h1
-          class="mt-3 max-w-3xl text-[clamp(1.875rem,9vw,2.25rem)] font-black leading-tight text-stone-950 sm:text-5xl dark:text-stone-50"
-        >
-          {
-            /* Kept on one line so it never splits at the hyphen, but only once
-              the screen is 20rem wide: rem media queries follow the user's
-              font size, so larger text can still wrap instead of scrolling. */
-          }
-          I build <span
-            class="text-accent min-[20rem]:whitespace-nowrap dark:text-accent-dark"
-            >growth-focused</span
-          > web products at scale.
-        </h1>
-        <p
-          class="mt-4 max-w-2xl text-base leading-7 text-stone-600 sm:text-lg dark:text-stone-300"
-        >
-          Across the frontend and backend, I&apos;ve shipped machine-learning
-          personalization on surfaces that reach millions, accessible interfaces
-          that hold up to WCAG A and AA, and the platform tooling that helps
-          teams move faster.
-        </p>
-        {
-          /* On phones the three buttons share one row, stretching to fill it;
-            narrower screens wrap them into even rows instead. */
-        }
-        <div
-          class="mt-6 flex flex-wrap items-center gap-2 sm:gap-3 [&>a]:grow [&>a]:max-sm:px-3 sm:[&>a]:grow-0"
-        >
-          <ButtonLink href="/projects/" variant="primary">
-            See my work
-          </ButtonLink>
-          <ButtonLink href="mailto:fueroberther@gmail.com" variant="secondary">
-            Get in touch
-          </ButtonLink>
-          <ButtonLink
-            href={resumeHref}
-            variant="secondary"
-            target="_blank"
-            data-astro-prefetch="false"
-          >
-            Resume<span class="sr-only"> (PDF)</span>
-          </ButtonLink>
-        </div>
-        <div class="mt-6">
-          <SocialLinks />
-        </div>
-      </div>
+    <section class="animate-fade-up py-8 sm:py-12">
+      <h1
+        class="text-[clamp(2.25rem,5vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-stone-950 dark:text-stone-50"
+      >
+        Hi, I&apos;m Fue.
+      </h1>
+      <p
+        class="mt-4 max-w-[62ch] text-[1.05rem] leading-[1.62] text-stone-700 sm:text-[1.125rem] dark:text-[#c4beb8]"
+      >
+        Full-stack engineer in San Francisco (most recently at Atlassian,
+        previously Remesh) focused on web products, experimentation, and
+        accessibility. I like building useful software end to end and having fun
+        doing it.
+      </p>
 
-      <CurrentlyPanel />
+      <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <nav
+          aria-label="Contact and links"
+          class="flex flex-wrap items-center gap-x-5 gap-y-2.5"
+        >
+          <CopyEmail email={contactEmail} />
+
+          {
+            socialLinks.map((link) => (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[0.94rem] font-semibold text-accent underline decoration-[1.5px] underline-offset-4 transition-colors hover:text-[#214a94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:text-accent-dark dark:hover:text-[#f06758] dark:focus-visible:outline-accent-dark"
+              >
+                {link.label}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))
+          }
+        </nav>
+
+        <span
+          class="inline-flex w-full items-center gap-2 text-[0.86rem] font-medium text-stone-600 lg:w-auto lg:border-l lg:border-stone-300 lg:pl-5 dark:text-[#938c85] dark:lg:border-[#2e2925]"
+        >
+          <span
+            class="size-2 flex-none rounded-full bg-emerald-500"
+            aria-hidden="true"></span>
+          Open to opportunities &middot; SF / Remote
+        </span>
+      </div>
     </section>
 
-    <section class="pb-12 sm:pb-20" aria-labelledby="featured-work">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p
-            class="text-sm font-bold uppercase text-accent dark:text-accent-dark"
-          >
-            Selected work
-          </p>
-          <h2
-            id="featured-work"
-            class="mt-2 text-2xl font-black text-stone-950 sm:text-3xl dark:text-stone-50"
-          >
-            What I&apos;ve been building.
-          </h2>
+    <section
+      id="projects"
+      class="scroll-mt-8 pb-12 sm:pb-16"
+      aria-labelledby="projects-heading"
+    >
+      <h2
+        id="projects-heading"
+        class="mb-5 text-[1.625rem] font-bold tracking-[-0.02em] text-stone-950 dark:text-stone-50"
+      >
+        Projects
+      </h2>
+
+      <div class="space-y-5">
+        {wideProjects.map((project) => <ProjectCard project={project} />)}
+
+        <div class="grid gap-5 md:grid-cols-2">
+          {halfProjects.map((project) => <ProjectCard project={project} />)}
         </div>
-        <a
-          href="/projects/"
-          class="text-sm font-bold text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:text-accent-dark dark:focus-visible:outline-accent-dark"
+
+        {compactProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+
+    <section class="pb-12 sm:pb-16" aria-labelledby="experience-heading">
+      <div class="mb-5 flex flex-wrap items-baseline justify-between gap-4">
+        <h2
+          id="experience-heading"
+          class="text-[1.625rem] font-bold tracking-[-0.02em] text-stone-950 dark:text-stone-50"
         >
-          All projects<span aria-hidden="true"> &rarr;</span>
+          Experience
+        </h2>
+        <a
+          href="/about/"
+          class="text-sm font-semibold text-accent underline decoration-[1.5px] underline-offset-4 transition-colors hover:text-[#214a94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:text-accent-dark dark:hover:text-[#f06758] dark:focus-visible:outline-accent-dark"
+        >
+          Full experience &amp; education<span aria-hidden="true"> &rarr;</span>
         </a>
       </div>
 
-      <div class="mt-6 grid gap-5 lg:grid-cols-3">
+      <div class="border-t border-stone-300 dark:border-[#2e2925]">
         {
-          featuredProjects.map((project) => (
-            <ProjectCard project={project} compact headingLevel={3} />
+          experienceOverview.map((item) => (
+            <div class="grid gap-1.5 border-b border-stone-200 py-5 last:border-b-0 last:pb-0 md:grid-cols-[180px_1fr] md:gap-6 dark:border-[#24201d]">
+              <p class="pt-0.5 font-mono text-[0.82rem] tabular-nums text-stone-600 dark:text-[#938c85]">
+                {item.dates}
+              </p>
+              <div>
+                <h3 class="text-[1.03rem] font-bold text-stone-950 dark:text-stone-50">
+                  {item.role}
+                  {item.team && (
+                    <span class="font-medium text-stone-600 dark:text-[#938c85]">
+                      {" "}
+                      ({item.team})
+                    </span>
+                  )}
+                </h3>
+                <p class="mt-1.5 max-w-[70ch] text-[0.96rem] leading-relaxed text-stone-700 dark:text-[#c4beb8]">
+                  {item.summary}
+                </p>
+                <p class="mt-2.5 font-mono text-[0.78rem] tracking-[-0.01em] text-stone-600 dark:text-[#938c85]">
+                  <span class="sr-only">{item.role} technologies: </span>
+                  {item.stack.join(" \u00B7 ")}
+                </p>
+              </div>
+            </div>
           ))
         }
       </div>

@@ -1,164 +1,133 @@
 import type { ImageMetadata } from "astro";
+import nyaDesktopLight from "../assets/projects/nya-desktop-light.png";
+import nyaDesktopDark from "../assets/projects/nya-desktop-dark.png";
+import nyaMobileLight from "../assets/projects/nya-mobile-light.png";
+import nyaMobileDark from "../assets/projects/nya-mobile-dark.png";
+import castDesktopLight from "../assets/projects/cast-desktop-light.png";
+import castDesktopDark from "../assets/projects/cast-desktop-dark.png";
+import castMobileLight from "../assets/projects/cast-mobile-light.png";
+import castMobileDark from "../assets/projects/cast-mobile-dark.png";
+import tabbyLight from "../assets/projects/tabby-light.png";
+import tabbyDark from "../assets/projects/tabby-dark.png";
+import tabbyMobileLight from "../assets/projects/tabby-mobile-light.png";
+import tabbyMobileDark from "../assets/projects/tabby-mobile-dark.png";
 
 export interface ProjectLink {
   label: string;
   href: string;
 }
 
+export interface ProjectImages {
+  desktopLight: ImageMetadata;
+  desktopDark: ImageMetadata;
+  mobileLight: ImageMetadata;
+  mobileDark: ImageMetadata;
+  mobileAspect: string;
+  desktopAspect: string;
+  alt: string;
+}
+
+export type ProjectLayout = "wide" | "half" | "compact";
+
 export interface Project {
   title: string;
-  eyebrow: string;
+  layout: ProjectLayout;
   summary: string;
-  role: string;
   stack: string[];
-  highlights: string[];
   links: ProjectLink[];
-  featured?: boolean;
-  // A screenshot shown at the top of the card, imported from
-  // src/assets/projects/ (16:10 works best; it's cropped from the top).
-  image?: { src: ImageMetadata; alt: string };
+  images?: ProjectImages;
 }
 
 export const projects: Project[] = [
   {
-    title: "The Her Family",
-    eyebrow: "Full-stack site",
-    summary:
-      "A server-rendered memorial hub with multi-memorial routing, a lightbox gallery, and a custom video player.",
-    role: "Designed and built the site, admin panel, and data layer end to end.",
-    stack: [
-      "Astro",
-      "Astro DB",
-      "Turso",
-      "Tailwind CSS",
-      "Cloudinary",
-      "Vercel",
-    ],
-    highlights: [
-      "Built multi-memorial routing, an image carousel with lightbox, and a custom video player.",
-      "Backed it with SQLite/Turso and a secure admin panel for inline editing, drag-and-drop CDN uploads, and moderated comments.",
-      "Shipped a mobile-first experience with keyboard- and touch-navigable media, static-first for fast loads.",
-    ],
-    links: [
-      {
-        label: "View code",
-        href: "https://github.com/FueRobertHer/her-family",
-      },
-      {
-        label: "View site",
-        href: "https://www.theherfamily.com",
-      },
-    ],
-    featured: true,
-  },
-  {
     title: "Nya",
-    eyebrow: "Finance PWA",
+    layout: "wide",
     summary:
-      "A mobile-first finance app that aggregates balances, transactions, and holdings across banks, brokerages, and credit cards.",
-    role: "Built the full stack, from account linking to the net-worth engine.",
-    stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Bun",
-      "Plaid API",
-      "Upstash Redis",
-    ],
-    highlights: [
-      "Aggregated accounts across institutions through a single account-linking API.",
-      "Added category budgets with severity thresholds, recurring-bill detection, and a daily net-worth engine with estimated backfill for gapless charts.",
-      "Secured tokens with AES-256-GCM, signed session cookies, and IP-based login rate limiting, with Redis-cached reads.",
-    ],
+      "Personal finance app that syncs banks, brokerages, and cards via Plaid to track net worth, spending, recurring bills, and retirement. Backfills daily net-worth history for gapless charts and caches Plaid reads in Redis.",
+    stack: ["Next.js", "React", "TypeScript", "Bun", "Plaid", "Upstash Redis"],
     links: [
       {
-        label: "View code",
-        href: "https://github.com/FueRobertHer/Nya",
-      },
-      {
-        label: "View site",
-        href: "https://nya-rho.vercel.app",
+        label: "Live demo",
+        href: "https://demo.nya.observer/",
       },
     ],
-    featured: true,
+    images: {
+      desktopLight: nyaDesktopLight,
+      desktopDark: nyaDesktopDark,
+      mobileLight: nyaMobileLight,
+      mobileDark: nyaMobileDark,
+      mobileAspect: "aspect-[750/910]",
+      desktopAspect: "md:aspect-[2400/1144]",
+      alt: "Nya personal finance dashboard showing net worth chart, alerts, and monthly spending summary",
+    },
   },
   {
     title: "Cast Guidance",
-    eyebrow: "Offline-first PWA",
+    layout: "half",
     summary:
-      "An installable tabletop character builder that derives every stat on read and works entirely offline.",
-    role: "Architected the derivation engine, local persistence, and test pipeline.",
-    stack: [
-      "React 19",
-      "TypeScript",
-      "Vite",
-      "Zustand",
-      "Dexie/IndexedDB",
-      "Vitest",
-    ],
-    highlights: [
-      "Wrote a pure derivation engine that recomputes proficiencies, AC, HP, initiative, attacks, and spell slots on every read, with per-field manual overrides.",
-      "Persisted only user choices and play state to IndexedDB behind repository interfaces, gated by CI running lint, strict types, and tests.",
-      "Added live session tracking, a dice-expression parser and roller, full-text ruleset search, and user-authored content import.",
-    ],
+      "Offline-first 5e character builder and live play sheet. Derives every stat on read from your choices (with manual overrides), tracks combat resources, and stores everything locally in IndexedDB.",
+    stack: ["React", "TypeScript", "Vite", "Zustand", "IndexedDB"],
     links: [
       {
-        label: "View code",
-        href: "https://github.com/FueRobertHer/cast-guidance",
-      },
-      {
-        label: "View site",
+        label: "Live app",
         href: "https://cast-guidance.vercel.app",
       },
+      {
+        label: "Code",
+        href: "https://github.com/FueRobertHer/cast-guidance",
+      },
     ],
+    images: {
+      desktopLight: castDesktopLight,
+      desktopDark: castDesktopDark,
+      mobileLight: castMobileLight,
+      mobileDark: castMobileDark,
+      mobileAspect: "aspect-[780/945]",
+      desktopAspect: "md:aspect-[2160/1550]",
+      alt: "Cast Guidance character play sheet showing hit points, combat actions, and derived stats",
+    },
   },
   {
     title: "TabbyNotes",
-    eyebrow: "Browser extension",
+    layout: "half",
     summary:
-      "A tabbed Markdown notebook extension for Chrome and Firefox, published on Firefox Add-ons, with a live preview editor and zero network requests.",
-    role: "Built the extension end to end and shipped the store listing.",
-    stack: ["TypeScript", "React", "WXT", "CodeMirror", "Tailwind CSS", "Bun"],
-    highlights: [
-      "Built a live preview editor on CodeMirror 6 and React 19.",
-      "Designed it privacy-first: zero browser permissions, zero network requests, notes stored as portable Markdown with import and export.",
-      "Shipped keyboard tab navigation, drag reordering, switchable tab layouts, and light and dark themes.",
-    ],
+      "Tabbed Markdown notebook for Firefox and Chrome with a live-preview CodeMirror editor, keyboard tab navigation, and local-only storage with portable Markdown import and export.",
+    stack: ["TypeScript", "React", "WXT", "CodeMirror"],
     links: [
-      {
-        label: "View code",
-        href: "https://github.com/FueRobertHer/TabbyNotes",
-      },
       {
         label: "Firefox Add-ons",
         href: "https://addons.mozilla.org/en-US/firefox/addon/tabbynotes/",
       },
+      {
+        label: "Code",
+        href: "https://github.com/FueRobertHer/TabbyNotes",
+      },
     ],
-    featured: true,
+    images: {
+      desktopLight: tabbyLight,
+      desktopDark: tabbyDark,
+      mobileLight: tabbyMobileLight,
+      mobileDark: tabbyMobileDark,
+      mobileAspect: "aspect-[1020/920]",
+      desktopAspect: "md:aspect-[2160/1550]",
+      alt: "TabbyNotes browser extension showing tabbed Markdown notes with live preview formatting",
+    },
   },
   {
-    title: "Astro Portfolio",
-    eyebrow: "Personal site",
+    title: "The Her Family",
+    layout: "compact",
     summary:
-      "A fast, responsive portfolio built with Astro, Tailwind CSS, and Vercel previews, shipping no framework JavaScript.",
-    role: "Designed, built, and maintained the site end to end.",
-    stack: ["Astro", "TypeScript", "Tailwind CSS", "Vercel"],
-    highlights: [
-      "Migrated the stack to Astro 7 and Tailwind 4.",
-      "Replaced React islands with small inline scripts, so pages ship no framework runtime.",
-      "Added deployment previews through the Vercel GitHub flow.",
-    ],
+      "A memorial site for my family to share photos, videos, and memories, with a custom media gallery and an admin panel for uploads and moderated comments.",
+    stack: ["Astro", "Turso", "Tailwind CSS", "Cloudinary"],
     links: [
       {
-        label: "View code",
-        href: "https://github.com/FueRobertHer/astro-portfolio",
+        label: "Live site",
+        href: "https://www.theherfamily.com",
       },
       {
-        label: "View site",
-        href: "https://fueher.com",
+        label: "Code",
+        href: "https://github.com/FueRobertHer/her-family",
       },
     ],
   },
 ];
-
-export const featuredProjects = projects.filter((project) => project.featured);

@@ -1,28 +1,30 @@
 ---
 export interface Props {
   href: string;
+  external?: boolean;
 }
 
-const { href } = Astro.props;
+const { href, external = false } = Astro.props;
 
 // Pages build to /about/index.html, so the runtime pathname carries a
-// trailing slash the hrefs above don't. Compare them normalized, or the
-// active-page indicator never lights up anywhere but the home page.
+// trailing slash. Normalize both so the active indicator matches cleanly.
 const normalize = (value: string) =>
   value.length > 1 && value.endsWith("/") ? value.slice(0, -1) : value;
-const isActive = normalize(Astro.url.pathname) === normalize(href);
+const isActive = !external && normalize(Astro.url.pathname) === normalize(href);
 ---
-
-{
-  /* Prefetch on load: on phones these links sit in the closed menu, so the
-     default viewport strategy would never see them. */
-}
 
 <a
   href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
   aria-current={isActive ? "page" : undefined}
-  data-astro-prefetch="load"
-  class={`border-b-2 py-2 text-sm font-bold uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:focus-visible:outline-accent-dark ${isActive ? "border-accent text-accent dark:border-accent-dark dark:text-accent-dark" : "border-transparent hover:border-stone-400 hover:text-accent dark:hover:border-stone-600 dark:hover:text-accent-dark"}`}
+  data-astro-prefetch={external ? "false" : "load"}
+  class={`border-b-2 py-1.5 text-[0.94rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:focus-visible:outline-accent-dark ${
+    isActive
+      ? "border-accent text-accent dark:border-accent-dark dark:text-accent-dark"
+      : "border-transparent text-stone-700 hover:text-accent dark:text-[#c4beb8] dark:hover:text-accent-dark"
+  }`}
 >
   <slot />
+  {external && <span class="sr-only"> (opens in a new tab)</span>}
 </a>
