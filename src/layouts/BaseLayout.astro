@@ -19,7 +19,7 @@ const {
   title,
   description,
   image = defaultImage.src,
-  imageAlt = "Fue Her, Full Stack Engineer. I build growth-focused web products at scale.",
+  imageAlt = "Fue Her, Full-Stack Engineer. Web products, experimentation, and accessibility.",
   noindex = false,
 } = Astro.props;
 const site = Astro.site ?? new URL("https://fueher.com");
@@ -73,12 +73,12 @@ const personSchema = {
     <meta name="msapplication-TileColor" content="#fafaf9" />
     <meta
       name="theme-color"
-      content="#e7e5e4"
+      content="#fafaf9"
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#0c0a09"
+      content="#12100e"
       media="(prefers-color-scheme: dark)"
     />
     <meta name="generator" content={Astro.generator} />
@@ -135,7 +135,7 @@ const personSchema = {
         // address bar) in step with the chosen theme, not just the OS one.
         window.__applyTheme = function (theme) {
           document.documentElement.classList.toggle("dark", theme === "dark");
-          const color = theme === "dark" ? "#0c0a09" : "#e7e5e4";
+          const color = theme === "dark" ? "#12100e" : "#fafaf9";
           document
             .querySelectorAll('meta[name="theme-color"]')
             .forEach(function (meta) {
@@ -162,7 +162,7 @@ const personSchema = {
     </script>
   </head>
   <body
-    class="flex min-h-screen min-w-full flex-col items-center bg-stone-200 p-3 text-stone-700 sm:p-6 sm:pb-3 dark:bg-stone-950 dark:text-stone-200"
+    class="flex min-h-screen min-w-full flex-col items-center bg-stone-50 p-0 text-stone-700 sm:bg-stone-200 sm:p-6 sm:pb-3 dark:bg-[#12100e] dark:text-[#c4beb8] dark:sm:bg-[#080706]"
   >
     <a
       href="#main"
@@ -171,11 +171,11 @@ const personSchema = {
       Skip to content
     </a>
     <div
-      class="relative flex w-full max-w-full grow flex-col items-center rounded-md border border-stone-300 bg-stone-50 shadow-[0_0_2rem_rgba(28,28,28,0.08)] sm:max-w-screen-2xl dark:border-stone-800 dark:bg-stone-950 dark:shadow-[0_0_2rem_rgba(0,0,0,0.28)]"
+      class="relative flex w-full max-w-full grow flex-col items-center bg-stone-50 sm:max-w-screen-2xl sm:rounded-md sm:border sm:border-stone-300 sm:shadow-[0_0_2rem_rgba(28,28,28,0.08)] dark:bg-[#12100e] dark:sm:border-[#2e2925] dark:sm:shadow-[0_0_2rem_rgba(0,0,0,0.35)]"
     >
       <Header />
 
-      <div class="w-full max-w-6xl px-5 sm:px-10">
+      <div class="w-full max-w-[1080px] px-5 sm:px-10">
         <slot />
       </div>
     </div>
